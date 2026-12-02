@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUNO STUDIO — Brand Systems, Design Lab & Digital Studio</title>
+  <meta name="description" content="We Build Brands That Move Business. A multidisciplinary brand and digital studio partnering with ambitious companies." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              purple: '#6336F5',
+              purpleHover: '#5124E3',
+              lavender: '#F3EFFF',
+              lavenderBorder: '#E4DCFF',
+              navy: '#14192D',
+              navyCard: '#1E253D',
+              navyBorder: '#2B3454',
+              ink: '#111827',
+              muted: '#5B6275',
+              surface: '#F9FAFB'
+            }
+          },
+          boxShadow: {
+            'card': '0 4px 20px -2px rgba(17, 24, 39, 0.04)',
+            'cardHover': '0 14px 30px -6px rgba(99, 54, 245, 0.10)',
+            'purpleBtn': '0 8px 20px -4px rgba(99, 54, 245, 0.35)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle custom scrollbar & utility transitions */
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #111827;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .accordion-item.active .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(45deg);
+      color: #6336F5;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-purple selection:text-white">
+
+  <!-- =========================================================
+       1. TOP NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 py-5 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#home" class="text-base sm:text-lg font-extrabold tracking-[0.14em] uppercase text-brand-ink flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-brand-purple inline-block"></span>
+        DUNO STUDIO
+      </a>
+
+      <!-- Desktop Center Nav Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-600">
+        <a href="#home" class="hover:text-brand-purple transition-colors">Home</a>
+        <a href="#about" class="hover:text-brand-purple transition-colors">About</a>
+        <a href="#services" class="hover:text-brand-purple transition-colors">Services</a>
+        <a href="#work" class="hover:text-brand-purple transition-colors">Work</a>
+        <a href="#process" class="hover:text-brand-purple transition-colors">Process</a>
+        <a href="#pricing" class="hover:text-brand-purple transition-colors">Pricing</a>
+        <a href="#insights" class="hover:text-brand-purple transition-colors">Insights</a>
+        <a href="#contact" class="hover:text-brand-purple transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Hamburger -->
+      <div class="flex items-center gap-3.5">
+        <button onclick="openModal('briefModal')" class="hidden sm:inline-flex items-center justify-center px-6 py-3 rounded-lg bg-brand-purple hover:bg-brand-purpleHover text-white text-sm font-semibold tracking-wide shadow-purpleBtn transition-all duration-200 cursor-pointer">
+          Start a Project
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden bg-white border-b border-gray-200 px-6 pt-4 pb-6 space-y-3 shadow-lg">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium text-gray-700">
+        <a href="#home" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-gray-50">Home</a>
+        <a href="#about" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-gray-50">About</a>
+        <a href="#services" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-gray-50">Services</a>
+        <a href="#work" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-gray-50">Work</a>
+        <a href="#process" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-gray-50">Process</a>
+        <a href="#pricing" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-gray-50">Pricing</a>
+        <a href="#insights" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-gray-50">Insights</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-gray-50">Contact</a>
+      </div>
+      <div class="pt-2">
+        <button onclick="openModal('briefModal'); closeMobileMenu();" class="w-full py-3 rounded-lg bg-brand-purple text-white text-sm font-semibold shadow-purpleBtn">
+          Start a Project
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO SECTION
+  ========================================================== -->
+  <section id="home" class="pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 bg-white">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-6 space-y-7">
+          <!-- Subtle Eyebrow & Pills -->
+          <div class="space-y-3">
+            <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-gray-400">
+              BRAND SYSTEMS &bull; DESIGN LAB &bull; DIGITAL STUDIO
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-3 py-1.5 rounded-md bg-brand-lavender text-brand-purple text-[11px] font-semibold tracking-wider uppercase">Brand Systems</span>
+              <span class="px-3 py-1.5 rounded-md bg-brand-lavender text-brand-purple text-[11px] font-semibold tracking-wider uppercase">Digital Flagships</span>
+              <span class="px-3 py-1.5 rounded-md bg-brand-lavender text-brand-purple text-[11px] font-semibold tracking-wider uppercase">Growth Design</span>
+            </div>
+          </div>
+
+          <!-- Display Serif Headline -->
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[66px] font-bold text-brand-ink leading-[1.06]">
+            We Build Brands That Move Business.
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl">
+            A multidisciplinary brand and digital studio partnering with ambitious companies to build enduring brand identities, packaging, digital experiences, and high-converting growth systems.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button onclick="openModal('briefModal')" class="px-7 py-3.5 rounded-lg bg-brand-purple hover:bg-brand-purpleHover text-white text-sm sm:text-base font-semibold shadow-purpleBtn transition-all cursor-pointer">
+              Start a Project
+            </button>
+            <a href="#services" class="px-6 py-3.5 rounded-lg border border-gray-200 hover:border-gray-300 bg-white text-brand-ink text-sm sm:text-base font-semibold inline-flex items-center gap-2 transition-colors">
+              Explore Services
+              <i data-lucide="arrow-right" class="w-4 h-4 text-brand-purple"></i>
+            </a>
+          </div>
+
+          <!-- Social Proof / Avatar Strip -->
+          <div class="pt-4 flex items-center gap-4">
+            <div class="flex -space-x-2.5">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=85" onerror="this.src='https://placehold.co/80x80/111827/FFFFFF?text=ER'" alt="Founder portrait" class="w-10 h-10 rounded-full object-cover grayscale contrast-110 ring-2 ring-white">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=85" onerror="this.src='https://placehold.co/80x80/374151/FFFFFF?text=MK'" alt="Founder portrait" class="w-10 h-10 rounded-full object-cover grayscale contrast-110 ring-2 ring-white">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=85" onerror="this.src='https://placehold.co/80x80/1F2937/FFFFFF?text=SL'" alt="Founder portrait" class="w-10 h-10 rounded-full object-cover grayscale contrast-110 ring-2 ring-white">
+            </div>
+            <p class="text-sm text-gray-500 font-medium">
+              Trusted by 40+ B2B &amp; Consumer Founders
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Hero Editorial Image (Sleek Architectural Design Studio & Brand Workspace) -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden bg-[#111827] shadow-xl h-[340px] sm:h-[430px] lg:h-[510px] border border-gray-200/80">
+            <img 
+              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85" 
+              onerror="this.src='https://placehold.co/900x800/111827/FFFFFF?text=DUNO+STUDIO+HQ'"
+              alt="Modern executive architectural studio atrium with floor-to-ceiling glass, clean concrete lines, and warm natural daylight" 
+              class="w-full h-full object-cover object-center hover:scale-[1.02] transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Clients / Partner Wordmarks Strip -->
+      <div class="mt-20 pt-12 border-t border-gray-100 text-center">
+        <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-gray-400 mb-8">
+          FEATURED CLIENTS &amp; PARTNERS
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 items-center justify-items-center text-gray-400">
+          <div class="text-base font-bold tracking-[0.22em] uppercase hover:text-gray-700 transition-colors">NEXUS</div>
+          <div class="text-base font-semibold tracking-[0.18em] uppercase hover:text-gray-700 transition-colors">AURA LABS</div>
+          <div class="text-lg font-serif italic font-bold tracking-wider hover:text-gray-700 transition-colors">Veloce</div>
+          <div class="text-base font-extrabold tracking-[0.2em] uppercase hover:text-gray-700 transition-colors">KINETIC</div>
+          <div class="text-base font-medium tracking-[0.24em] uppercase hover:text-gray-700 transition-colors">MONOLITH</div>
+          <div class="text-base font-bold tracking-[0.18em] uppercase hover:text-gray-700 transition-colors">SOLARIS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. SERVICES SECTION
+  ========================================================== -->
+  <section id="services" class="py-24 lg:py-28 bg-brand-surface border-t border-gray-100">
+    <div class="max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-14">
+      <!-- Centered Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
+        <p class="text-xs font-bold tracking-[0.2em] uppercase text-brand-purple mb-3">
+          OUR CAPABILITIES
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold text-brand-ink leading-tight">
+          Connected services for every stage of growth.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-brand-muted leading-relaxed">
+          We bring strategy, identity, packaging, and digital execution together under one cohesive creative system.
+        </p>
+      </div>
+
+      <!-- 4 Stacked Horizontal Service Cards -->
+      <div class="space-y-5">
+        <!-- Service 01 -->
+        <div class="group bg-white rounded-2xl border border-gray-200/90 hover:border-brand-purple/40 p-7 sm:p-9 shadow-card hover:shadow-cardHover transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <span class="inline-block text-xs font-bold tracking-wider text-brand-purple">01</span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink group-hover:text-brand-purple transition-colors">
+              Brand &amp; Identity
+            </h3>
+            <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+              Brand strategy, positioning, visual identity systems, naming, and comprehensive brand guidelines.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <button onclick="openServiceDetail('Brand & Identity', 'Brand strategy, positioning, visual identity systems, naming, and comprehensive brand guidelines designed for enduring market distinction.')" class="w-full sm:w-auto px-5 py-3 rounded-lg bg-brand-purple hover:bg-brand-purpleHover text-white text-sm font-semibold transition-colors cursor-pointer">
+              Explore Service
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 02 -->
+        <div class="group bg-white rounded-2xl border border-gray-200/90 hover:border-brand-purple/40 p-7 sm:p-9 shadow-card hover:shadow-cardHover transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <span class="inline-block text-xs font-bold tracking-wider text-brand-purple">02</span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink group-hover:text-brand-purple transition-colors">
+              Creative &amp; Communication
+            </h3>
+            <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+              Campaign direction, art direction, copywriting, social systems, and multi-channel storytelling.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <button onclick="openServiceDetail('Creative & Communication', 'Campaign direction, art direction, copywriting, social systems, and multi-channel storytelling that move audiences to action.')" class="w-full sm:w-auto px-5 py-3 rounded-lg bg-brand-purple hover:bg-brand-purpleHover text-white text-sm font-semibold transition-colors cursor-pointer">
+              Explore Service
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 03 -->
+        <div class="group bg-white rounded-2xl border border-gray-200/90 hover:border-brand-purple/40 p-7 sm:p-9 shadow-card hover:shadow-cardHover transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <span class="inline-block text-xs font-bold tracking-wider text-brand-purple">03</span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink group-hover:text-brand-purple transition-colors">
+              Packaging &amp; Product
+            </h3>
+            <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+              Structural packaging design, tactile unboxing experiences, label systems, and 3D product visualization.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <button onclick="openServiceDetail('Packaging & Product', 'Structural packaging design, tactile unboxing experiences, label systems, and photorealistic 3D product visualization.')" class="w-full sm:w-auto px-5 py-3 rounded-lg bg-brand-purple hover:bg-brand-purpleHover text-white text-sm font-semibold transition-colors cursor-pointer">
+              Explore Service
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 04 -->
+        <div class="group bg-white rounded-2xl border border-gray-200/90 hover:border-brand-purple/40 p-7 sm:p-9 shadow-card hover:shadow-cardHover transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <span class="inline-block text-xs font-bold tracking-wider text-brand-purple">04</span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink group-hover:text-brand-purple transition-colors">
+              Digital Experience
+            </h3>
+            <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+              High-converting websites, web applications, UI/UX design systems, and interactive digital flagships.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <button onclick="openServiceDetail('Digital Experience', 'High-converting websites, web applications, scalable UI/UX design systems, and interactive digital flagships built for speed.')" class="w-full sm:w-auto px-5 py-3 rounded-lg bg-brand-purple hover:bg-brand-purpleHover text-white text-sm font-semibold transition-colors cursor-pointer">
+              Explore Service
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Centered Outline CTA -->
+      <div class="mt-12 text-center">
+        <button onclick="openModal('briefModal')" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg border border-gray-300 bg-white hover:border-brand-purple hover:text-brand-purple text-sm font-semibold text-brand-ink transition-colors cursor-pointer">
+          View All Services
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. SELECTED WORK / CASE STUDIES SECTION
+  ========================================================== -->
+  <section id="work" class="py-24 lg:py-28 bg-white border-t border-gray-100">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
+        <p class="text-xs font-bold tracking-[0.2em] uppercase text-brand-purple mb-3">
+          SELECTED WORK
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold text-brand-ink leading-tight">
+          Selected concept projects across consumer, B2B, product, and growth.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-brand-muted leading-relaxed">
+          A curated showcase of strategic brand systems and digital products built for measurable impact.
+        </p>
+      </div>
+
+      <!-- 3-Column Project Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+        <!-- Project Card 1: B2B SaaS Launch & Brand System -->
+        <article onclick="openProjectModal(0)" class="group bg-white rounded-2xl border border-gray-200/90 overflow-hidden shadow-card hover:shadow-cardHover hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="h-60 sm:h-64 bg-[#131722] overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85" 
+              onerror="this.src='https://placehold.co/800x550/131722/6336F5?text=B2B+SAAS+ANALYTICS'"
+              alt="Dark modern studio desk with widescreen monitor displaying vibrant dark-mode analytics dashboard" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-purple mb-2.5">
+                B2B &mdash; SAAS &amp; TECH
+              </p>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mb-3 group-hover:text-brand-purple transition-colors">
+                B2B SaaS Launch &amp; Brand System
+              </h3>
+              <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
+                End-to-end product design system and marketing flagship for a real-time revenue intelligence platform.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-2 text-sm font-semibold text-brand-ink group-hover:text-brand-purple transition-colors">
+              View Case Study
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </article>
+
+        <!-- Project Card 2: AI Studio UX -->
+        <article onclick="openProjectModal(1)" class="group bg-white rounded-2xl border border-gray-200/90 overflow-hidden shadow-card hover:shadow-cardHover hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="h-60 sm:h-64 bg-[#1C1638] overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=1000&q=85" 
+              onerror="this.src='https://placehold.co/800x550/1C1638/8B5CF6?text=AI+STUDIO+UX'"
+              alt="Futuristic dark purple glowing 3D neural network and abstract geometric data grid visualization" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-purple mb-2.5">
+                AI &amp; DIGITAL PRODUCTS
+              </p>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mb-3 group-hover:text-brand-purple transition-colors">
+                AI Studio UX
+              </h3>
+              <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
+                Complete brand architecture, visual identity, and interactive web experience for next-gen AI infrastructure.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-2 text-sm font-semibold text-brand-ink group-hover:text-brand-purple transition-colors">
+              View Case Study
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </article>
+
+        <!-- Project Card 3: Veloce Global Brand Architecture -->
+        <article onclick="openProjectModal(2)" class="group bg-white rounded-2xl border border-gray-200/90 overflow-hidden shadow-card hover:shadow-cardHover hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="h-60 sm:h-64 bg-[#F3F4F6] overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1000&q=85" 
+              onerror="this.src='https://placehold.co/800x550/111827/FFFFFF?text=BRAND+IDENTITY+SYSTEM'"
+              alt="Clean editorial brand identity guidelines, typography grid, and corporate stationery presentation" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-purple mb-2.5">
+                BRAND IDENTITY &amp; DESIGN SYSTEM
+              </p>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mb-3 group-hover:text-brand-purple transition-colors">
+                Veloce Global Brand Architecture
+              </h3>
+              <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
+                Comprehensive corporate identity guidelines, modular grid architecture, and multi-market visual system for an enterprise mobility leader.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-2 text-sm font-semibold text-brand-ink group-hover:text-brand-purple transition-colors">
+              View Case Study
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Centered Outline CTA -->
+      <div class="mt-12 text-center">
+        <button onclick="openProjectModal(0)" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg border border-gray-300 bg-white hover:border-brand-purple hover:text-brand-purple text-sm font-semibold text-brand-ink transition-colors cursor-pointer">
+          View All Projects
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. DARK NAVY CLIENT IMPACT / TESTIMONIAL SECTION
+  ========================================================== -->
+  <section id="about" class="py-24 lg:py-28 bg-brand-navy text-white">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+      <!-- Centered Eyebrow -->
+      <div class="text-center mb-14">
+        <div class="inline-flex items-center gap-3.5">
+          <span class="w-8 h-px bg-gray-600"></span>
+          <p class="text-xs font-bold tracking-[0.22em] uppercase text-gray-300">
+            CLIENT PERSPECTIVES
+          </p>
+          <span class="w-8 h-px bg-gray-600"></span>
+        </div>
+      </div>
+
+      <!-- Asymmetric 2-Column Impact Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left Large Vibrant Purple Quote Card -->
+        <div class="lg:col-span-5 bg-brand-purple rounded-2xl p-9 sm:p-12 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+          <div class="relative z-10">
+            <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center mb-9">
+              <i data-lucide="quote" class="w-5 h-5 text-white"></i>
+            </div>
+            <blockquote class="font-display text-2xl sm:text-3xl font-semibold leading-snug text-white">
+              &ldquo;Duno Studio transformed our entire brand presence and digital flagship, resulting in a 3x lift in qualified pipeline within 60 days.&rdquo;
+            </blockquote>
+          </div>
+          <div class="relative z-10 mt-10 pt-6 border-t border-white/20">
+            <p class="text-sm font-bold text-white tracking-wide">Elena Rostova</p>
+            <p class="text-xs text-white/80 mt-0.5">Co-Founder &amp; CEO, Pulse</p>
+          </div>
+        </div>
+
+        <!-- Right 3 Stacked Dark Slate Value Cards -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-5">
+          <!-- Card 1 -->
+          <div class="bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-7 sm:p-9 flex items-start gap-5 hover:border-brand-purple/60 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-brand-purple/20 text-brand-purple flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-semibold text-white">
+                Strategic clarity from day one with zero agency bloat.
+              </h3>
+              <p class="text-sm text-indigo-300/80 mt-1.5">
+                Direct access to senior partners
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-7 sm:p-9 flex items-start gap-5 hover:border-brand-purple/60 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-brand-purple/20 text-brand-purple flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-semibold text-white">
+                Cohesive execution across brand, packaging, and web.
+              </h3>
+              <p class="text-sm text-indigo-300/80 mt-1.5">
+                Unified design systems
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-brand-navyCard border border-brand-navyBorder rounded-2xl p-7 sm:p-9 flex items-start gap-5 hover:border-brand-purple/60 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-brand-purple/20 text-brand-purple flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="trending-up" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-semibold text-white">
+                Built for speed, conversion, and long-term scalability.
+              </h3>
+              <p class="text-sm text-indigo-300/80 mt-1.5">
+                Measurable business outcomes
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. WHO WE WORK WITH / INDUSTRIES ACCORDION SECTION
+  ========================================================== -->
+  <section class="py-24 lg:py-28 bg-white border-b border-gray-100">
+    <div class="max-w-[1140px] mx-auto px-6 sm:px-10 lg:px-14">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-xs font-bold tracking-[0.2em] uppercase text-brand-purple mb-3">
+          WHO WE PARTNER WITH
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold text-brand-ink leading-tight">
+          Built for Ambitious Businesses.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-brand-muted">
+          We partner with founders, marketing leaders, and product teams across high-growth sectors.
+        </p>
+      </div>
+
+      <!-- Interactive Accordion List -->
+      <div class="divide-y divide-gray-200 border-t border-b border-gray-200" id="industriesAccordion">
+        <!-- Row 01 -->
+        <div class="accordion-item active py-6 sm:py-7 cursor-pointer" onclick="toggleAccordion(this)">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-baseline gap-5">
+              <span class="text-xs font-bold text-brand-purple">01</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink">Consumer &amp; D2C</h3>
+            </div>
+            <span class="accordion-icon text-gray-400 transition-transform duration-300">
+              <i data-lucide="plus" class="w-6 h-6"></i>
+            </span>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pt-3.5 pl-9 text-sm sm:text-base text-brand-muted leading-relaxed">
+                Category-defining brand identities, sustainable tactile packaging, and high-converting direct-to-consumer e-commerce experiences built to maximize retention and LTV.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 02 -->
+        <div class="accordion-item py-6 sm:py-7 cursor-pointer" onclick="toggleAccordion(this)">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-baseline gap-5">
+              <span class="text-xs font-bold text-brand-purple">02</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink">SaaS &amp; Technology</h3>
+            </div>
+            <span class="accordion-icon text-gray-400 transition-transform duration-300">
+              <i data-lucide="plus" class="w-6 h-6"></i>
+            </span>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pt-3.5 pl-9 text-sm sm:text-base text-brand-muted leading-relaxed">
+                Sharp product positioning, enterprise-grade marketing flagships, and scalable UI component systems that turn complex technical products into intuitive customer journeys.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 03 -->
+        <div class="accordion-item py-6 sm:py-7 cursor-pointer" onclick="toggleAccordion(this)">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-baseline gap-5">
+              <span class="text-xs font-bold text-brand-purple">03</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink">Retail &amp; Commerce</h3>
+            </div>
+            <span class="accordion-icon text-gray-400 transition-transform duration-300">
+              <i data-lucide="plus" class="w-6 h-6"></i>
+            </span>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pt-3.5 pl-9 text-sm sm:text-base text-brand-muted leading-relaxed">
+                Omnichannel brand ecosystems bridging physical retail environments, shelf-ready packaging systems, and seamless digital merchandising.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 04 -->
+        <div class="accordion-item py-6 sm:py-7 cursor-pointer" onclick="toggleAccordion(this)">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-baseline gap-5">
+              <span class="text-xs font-bold text-brand-purple">04</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink">Healthcare &amp; Lifestyle</h3>
+            </div>
+            <span class="accordion-icon text-gray-400 transition-transform duration-300">
+              <i data-lucide="plus" class="w-6 h-6"></i>
+            </span>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p class="pt-3.5 pl-9 text-sm sm:text-base text-brand-muted leading-relaxed">
+                Human-centered wellness, clinical, and modern lifestyle brands designed with warmth, credibility, and effortless digital patient or member onboarding.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Centered Outline CTA -->
+      <div class="mt-12 text-center">
+        <button onclick="openModal('briefModal')" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg border border-gray-300 bg-white hover:border-brand-purple hover:text-brand-purple text-sm font-semibold text-brand-ink transition-colors cursor-pointer">
+          Explore Industries
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. PROCESS SECTION
+  ========================================================== -->
+  <section id="process" class="py-24 lg:py-28 bg-brand-surface border-b border-gray-100">
+    <div class="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <p class="text-xs font-bold tracking-[0.2em] uppercase text-brand-purple mb-3">
+          HOW WE WORK
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold text-brand-ink leading-tight">
+          A Proven Process.<br class="hidden sm:inline" /> One Connected System.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-brand-muted">
+          A structured, transparent workflow designed to move from insight to launch without friction.
+        </p>
+      </div>
+
+      <!-- 3-Column Horizontal Process Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Step 01 -->
+        <div class="bg-white rounded-2xl border border-gray-200/90 p-8 sm:p-10 shadow-card">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-lavender text-brand-purple text-sm font-bold mb-5">
+            01
+          </span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mb-3">Discover</h3>
+          <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+            Deep-dive stakeholder workshops, market audits, customer research, and competitive positioning.
+          </p>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="bg-white rounded-2xl border border-gray-200/90 p-8 sm:p-10 shadow-card">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-lavender text-brand-purple text-sm font-bold mb-5">
+            02
+          </span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mb-3">Define</h3>
+          <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+            Strategic architecture, visual direction, messaging frameworks, and interactive prototyping.
+          </p>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="bg-white rounded-2xl border border-gray-200/90 p-8 sm:p-10 shadow-card">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-lavender text-brand-purple text-sm font-bold mb-5">
+            03
+          </span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mb-3">Deliver</h3>
+          <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+            Production-ready brand systems, scalable web builds, launch assets, and ongoing growth support.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Centered Outline CTA -->
+      <div class="mt-12 text-center">
+        <button onclick="openModal('callModal')" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg border border-gray-300 bg-white hover:border-brand-purple hover:text-brand-purple text-sm font-semibold text-brand-ink transition-colors cursor-pointer">
+          Explore Our Process
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. ENGAGEMENT MODELS SECTION
+  ========================================================== -->
+  <section id="pricing" class="py-24 lg:py-28 bg-white border-b border-gray-100">
+    <div class="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <p class="text-xs font-bold tracking-[0.2em] uppercase text-brand-purple mb-3">
+          ENGAGEMENT MODELS
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold text-brand-ink leading-tight">
+          Flexible engagement models for every stage of growth.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-brand-muted">
+          Choose the collaboration structure that best aligns with your timeline, scope, and internal team.
+        </p>
+      </div>
+
+      <!-- 3-Column Engagement Model Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Model 01 -->
+        <div class="bg-brand-surface rounded-2xl border border-gray-200/90 p-8 sm:p-10 hover:border-brand-purple/40 transition-colors">
+          <span class="inline-block text-xs font-bold text-brand-purple mb-3.5">01</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mb-2">Projects</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-purple mb-3.5">Fixed Scope &amp; Timeline</p>
+          <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+            Fixed-scope, milestone-driven engagements ideal for brand launches, website redesigns, and packaging systems.
+          </p>
+        </div>
+
+        <!-- Model 02 -->
+        <div class="bg-brand-surface rounded-2xl border border-gray-200/90 p-8 sm:p-10 hover:border-brand-purple/40 transition-colors">
+          <span class="inline-block text-xs font-bold text-brand-purple mb-3.5">02</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mb-2">Monthly Retainers</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-purple mb-3.5">Ongoing Creative Partner</p>
+          <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+            Dedicated senior design and strategy capacity embedded directly into your ongoing product and marketing roadmap.
+          </p>
+        </div>
+
+        <!-- Model 03 -->
+        <div class="bg-brand-surface rounded-2xl border border-gray-200/90 p-8 sm:p-10 hover:border-brand-purple/40 transition-colors">
+          <span class="inline-block text-xs font-bold text-brand-purple mb-3.5">03</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mb-2">Dedicated Resources</h3>
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-purple mb-3.5">Embedded Team Extension</p>
+          <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+            Specialized brand, UI/UX, or creative leads integrated seamlessly with your in-house teams.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Centered Outline CTA -->
+      <div class="mt-12 text-center">
+        <button onclick="openModal('briefModal')" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg border border-gray-300 bg-white hover:border-brand-purple hover:text-brand-purple text-sm font-semibold text-brand-ink transition-colors cursor-pointer">
+          Compare Engagement Models
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       9. INSIGHTS / EDITORIAL BLOG SECTION
+  ========================================================== -->
+  <section id="insights" class="py-24 lg:py-28 bg-brand-surface border-b border-gray-100">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
+        <p class="text-xs font-bold tracking-[0.2em] uppercase text-brand-purple mb-3">
+          JOURNAL &amp; INSIGHTS
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold text-brand-ink leading-tight">
+          Insights Across Brand, Digital &amp; Growth.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-brand-muted">
+          Perspectives on design systems, brand positioning, and building category-defining companies.
+        </p>
+      </div>
+
+      <!-- 3-Column Editorial Article Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+        <!-- Article 1: Packaging & Identity -->
+        <article onclick="openArticleModal(0)" class="group bg-white rounded-2xl border border-gray-200/90 overflow-hidden shadow-card hover:shadow-cardHover transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="h-56 sm:h-64 bg-stone-100 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1635405074683-96d6921a2a68?auto=format&fit=crop&w=1000&q=85" 
+              onerror="this.src='https://placehold.co/800x500/F3F4F6/111827?text=PACKAGING+%26+IDENTITY'"
+              alt="Minimalist printed brand stationery, packaging boxes, and typography guidelines laid out flat-lay on an architectural studio table" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-purple mb-2.5">
+                PACKAGING &amp; IDENTITY &bull; 5 MIN READ
+              </p>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-brand-ink leading-snug mb-3 group-hover:text-brand-purple transition-colors">
+                How to Build a Brand System That Scales Without Breaking
+              </h3>
+              <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
+                A practical framework for scaling brand equity across new product lines, packaging, and sub-brands.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-2 text-sm font-semibold text-brand-ink group-hover:text-brand-purple transition-colors">
+              Read Article
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </article>
+
+        <!-- Article 2: Digital & Product -->
+        <article onclick="openArticleModal(1)" class="group bg-white rounded-2xl border border-gray-200/90 overflow-hidden shadow-card hover:shadow-cardHover transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="h-56 sm:h-64 bg-slate-100 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1000&q=85" 
+              onerror="this.src='https://placehold.co/800x500/EEF2FF/111827?text=DIGITAL+%26+PRODUCT'"
+              alt="Clean minimalist desktop monitor displaying a modern structured web design UI wireframe layout in a bright design studio" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-purple mb-2.5">
+                DIGITAL &amp; PRODUCT &bull; 6 MIN READ
+              </p>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-brand-ink leading-snug mb-3 group-hover:text-brand-purple transition-colors">
+                The Future of B2B Websites: Why Clarity Outperforms Complexity
+              </h3>
+              <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
+                How unified component libraries and clear messaging reduce friction and build immediate buyer trust.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-2 text-sm font-semibold text-brand-ink group-hover:text-brand-purple transition-colors">
+              Read Article
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </article>
+
+        <!-- Article 3: Growth & Conversion -->
+        <article onclick="openArticleModal(2)" class="group bg-white rounded-2xl border border-gray-200/90 overflow-hidden shadow-card hover:shadow-cardHover transition-all duration-300 cursor-pointer flex flex-col">
+          <div class="h-56 sm:h-64 bg-zinc-100 overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85" 
+              onerror="this.src='https://placehold.co/800x500/F3F4F6/111827?text=GROWTH+%26+CONVERSION'"
+              alt="High-end minimalist architectural studio interior with clean lighting and geometric shelving" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-brand-purple mb-2.5">
+                GROWTH &amp; CONVERSION &bull; 4 MIN READ
+              </p>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-brand-ink leading-snug mb-3 group-hover:text-brand-purple transition-colors">
+                Why Brand Systems Outperform Isolated Campaigns
+              </h3>
+              <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
+                Why cohesive brand architecture and compound visual recognition drive long-term commercial growth.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-2 text-sm font-semibold text-brand-ink group-hover:text-brand-purple transition-colors">
+              Read Article
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Centered Outline CTA -->
+      <div class="mt-12 text-center">
+        <button onclick="openArticleModal(0)" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg border border-gray-300 bg-white hover:border-brand-purple hover:text-brand-purple text-sm font-semibold text-brand-ink transition-colors cursor-pointer">
+          Read All Insights
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       10. CONTACT / START A PROJECT SECTION
+  ========================================================== -->
+  <section id="contact" class="py-24 lg:py-28 bg-white">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
+        <p class="text-xs font-bold tracking-[0.2em] uppercase text-brand-purple mb-3">
+          START A CONVERSATION
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold text-brand-ink leading-tight">
+          Let&rsquo;s Build Something Worth Building.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-brand-muted">
+          Tell us about your project, timeline, and goals&mdash;or book a direct discovery session with our partners.
+        </p>
+      </div>
+
+      <!-- 3-Column Conversion Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <!-- Card 1: Send Project Brief -->
+        <div class="bg-brand-surface rounded-2xl border border-gray-200/90 p-8 sm:p-10 flex flex-col justify-between shadow-card">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-lavender text-brand-purple flex items-center justify-center mb-6">
+              <i data-lucide="file-text" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mb-2.5">Send Project Brief</h3>
+            <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-7">
+              Share your project scope, goals, and timeline. Our partners will review and respond with a tailored roadmap.
+            </p>
+            <ul class="space-y-3.5 text-sm text-gray-700 mb-9">
+              <li class="flex items-center gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-purple shrink-0"></i>
+                <span>Detailed proposal within 48 hours</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-purple shrink-0"></i>
+                <span>Clear scope, timeline &amp; investment</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-purple shrink-0"></i>
+                <span>Tailored to your business goals</span>
+              </li>
+            </ul>
+          </div>
+          <button onclick="openModal('briefModal')" class="w-full py-3.5 rounded-lg bg-brand-purple hover:bg-brand-purpleHover text-white text-sm font-semibold shadow-purpleBtn transition-colors cursor-pointer">
+            Send Project Brief
+          </button>
+        </div>
+
+        <!-- Card 2: Book Discovery Call -->
+        <div class="bg-brand-surface rounded-2xl border border-gray-200/90 p-8 sm:p-10 flex flex-col justify-between shadow-card">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-lavender text-brand-purple flex items-center justify-center mb-6">
+              <i data-lucide="calendar" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-ink mb-2.5">Book Discovery Call</h3>
+            <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-7">
+              Prefer a live conversation? Schedule a direct 30-minute strategy call with our founding partners.
+            </p>
+            <ul class="space-y-3.5 text-sm text-gray-700 mb-9">
+              <li class="flex items-center gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-purple shrink-0"></i>
+                <span>30-minute partner strategy session</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-purple shrink-0"></i>
+                <span>Live review of your current brand/web</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-purple shrink-0"></i>
+                <span>Actionable recommendations &amp; next steps</span>
+              </li>
+            </ul>
+          </div>
+          <button onclick="openModal('callModal')" class="w-full py-3.5 rounded-lg border border-gray-300 bg-white hover:border-brand-ink hover:bg-brand-ink hover:text-white text-brand-ink text-sm font-semibold transition-colors cursor-pointer">
+            Book Discovery Call
+          </button>
+        </div>
+
+        <!-- Card 3: Why Partner With Duno? (Soft Lavender Tint) -->
+        <div class="bg-brand-lavender rounded-2xl border border-brand-lavenderBorder p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-bold tracking-[0.18em] uppercase text-brand-purple mb-5">
+              WHY PARTNER WITH DUNO?
+            </p>
+            <ul class="space-y-4.5 text-sm sm:text-base text-brand-ink font-medium">
+              <li class="flex items-start gap-3.5">
+                <span class="w-7 h-7 rounded-full bg-brand-purple text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </span>
+                <span>Senior-led execution on every project</span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="w-7 h-7 rounded-full bg-brand-purple text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="layers" class="w-4 h-4"></i>
+                </span>
+                <span>Unified brand, packaging &amp; digital craft</span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="w-7 h-7 rounded-full bg-brand-purple text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                </span>
+                <span>Transparent fixed-scope &amp; retainer pricing</span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="w-7 h-7 rounded-full bg-brand-purple text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                </span>
+                <span>Built for measurable commercial growth</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-9 pt-6 border-t border-brand-purple/15">
+            <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">DIRECT EMAIL</p>
+            <a href="mailto:hello@dunostudio.com" class="text-base font-bold text-brand-purple hover:underline">
+              hello@dunostudio.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       11. FULL-WIDTH VIBRANT PURPLE CTA BANNER
+  ========================================================== -->
+  <section class="relative py-24 lg:py-28 bg-brand-purple text-white overflow-hidden">
+    <!-- Decorative Large Translucent Circles -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-white/10 pointer-events-none"></div>
+    <div class="absolute -bottom-32 right-8 w-[420px] h-[420px] rounded-full bg-white/10 pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 sm:px-10 text-center space-y-6">
+      <h2 class="font-display text-3xl sm:text-5xl lg:text-[56px] font-bold text-white leading-tight">
+        Ready to Scale Your Systems?
+      </h2>
+      <p class="text-xs sm:text-sm font-bold tracking-[0.24em] uppercase text-white/85">
+        BRAND &bull; PRODUCT &bull; DIGITAL
+      </p>
+      <p class="text-sm sm:text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">
+        Partner with Duno Studio to turn ambitious strategy into unmistakable brand and digital execution.
+      </p>
+      <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+        <button onclick="openModal('briefModal')" class="px-7 py-3.5 rounded-lg bg-white hover:bg-gray-100 text-brand-purple text-sm sm:text-base font-bold shadow-lg transition-colors cursor-pointer">
+          Start a Project
+        </button>
+        <button onclick="openModal('callModal')" class="px-7 py-3.5 rounded-lg border border-white/50 hover:bg-white/10 text-white text-sm sm:text-base font-semibold transition-colors cursor-pointer">
+          Schedule a Call
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       12. FOOTER
+  ========================================================== -->
+  <footer class="bg-white border-t border-gray-200 pt-20 pb-12">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-gray-100">
+        <!-- Col 1: Brand Statement -->
+        <div class="lg:col-span-4 space-y-4">
+          <a href="#home" class="text-base font-extrabold tracking-[0.14em] uppercase text-brand-ink flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-purple inline-block"></span>
+            DUNO STUDIO
+          </a>
+          <p class="text-sm text-brand-muted leading-relaxed max-w-sm">
+            A multidisciplinary brand systems, packaging, and digital product studio building enduring brands that move business.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="#contact" class="px-3 py-1.5 rounded bg-brand-lavender text-brand-purple text-xs font-semibold hover:bg-brand-purple hover:text-white transition-colors">LinkedIn</a>
+            <a href="#contact" class="px-3 py-1.5 rounded bg-brand-lavender text-brand-purple text-xs font-semibold hover:bg-brand-purple hover:text-white transition-colors">Instagram</a>
+            <a href="#contact" class="px-3 py-1.5 rounded bg-brand-lavender text-brand-purple text-xs font-semibold hover:bg-brand-purple hover:text-white transition-colors">Dribbble</a>
+            <a href="#contact" class="px-3 py-1.5 rounded bg-brand-lavender text-brand-purple text-xs font-semibold hover:bg-brand-purple hover:text-white transition-colors">X</a>
+          </div>
+        </div>
+
+        <!-- Col 2: Studio Links -->
+        <div class="lg:col-span-2 space-y-3.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-ink">Studio</h4>
+          <ul class="space-y-2.5 text-sm text-brand-muted">
+            <li><a href="#about" class="hover:text-brand-purple transition-colors">About</a></li>
+            <li><a href="#services" class="hover:text-brand-purple transition-colors">Services</a></li>
+            <li><a href="#work" class="hover:text-brand-purple transition-colors">Work</a></li>
+            <li><a href="#process" class="hover:text-brand-purple transition-colors">Process</a></li>
+            <li><a href="#insights" class="hover:text-brand-purple transition-colors">Insights</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Connect Links -->
+        <div class="lg:col-span-2 space-y-3.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-ink">Connect</h4>
+          <ul class="space-y-2.5 text-sm text-brand-muted">
+            <li><button onclick="openModal('briefModal')" class="hover:text-brand-purple transition-colors cursor-pointer">Start a Project</button></li>
+            <li><button onclick="openModal('callModal')" class="hover:text-brand-purple transition-colors cursor-pointer">Book a Call</button></li>
+            <li><a href="#contact" class="hover:text-brand-purple transition-colors">Careers</a></li>
+            <li><a href="#contact" class="hover:text-brand-purple transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Stay Updated / Newsletter -->
+        <div class="lg:col-span-4 space-y-3.5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-ink">Stay Updated</h4>
+          <p class="text-sm text-brand-muted">
+            Quarterly perspectives on brand strategy, design systems, and digital growth.
+          </p>
+          <form id="newsletterForm" class="flex items-center gap-2.5 pt-1">
+            <input 
+              type="email" 
+              id="newsletterEmail"
+              required 
+              placeholder="Enter your email" 
+              class="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-brand-purple"
+            />
+            <button type="submit" aria-label="Subscribe" class="px-4 py-3 rounded-lg bg-brand-purple hover:bg-brand-purpleHover text-white transition-colors shrink-0 cursor-pointer">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </form>
+          <p id="newsletterFeedback" class="hidden text-xs font-semibold text-emerald-600">
+            Subscribed! Thank you for joining the Duno Studio journal.
+          </p>
+          <div class="pt-2 text-xs text-gray-500 space-y-0.5">
+            <p>New York &bull; London &bull; Remote</p>
+            <p class="font-medium text-brand-ink">hello@dunostudio.com</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <p>&copy; 2026 Duno Studio. All rights reserved.</p>
+        <div class="flex items-center gap-5">
+          <a href="#home" class="hover:text-gray-600 transition-colors">Privacy Policy</a>
+          <span>&bull;</span>
+          <a href="#home" class="hover:text-gray-600 transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE MODALS (Project Brief, Discovery Call, Case Study / Detail)
+  ========================================================== -->
+
+  <!-- Modal 1: Send Project Brief -->
+  <div id="briefModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-navy/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-fadeIn">
+      <button onclick="closeModal('briefModal')" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      
+      <div id="briefFormContainer">
+        <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-brand-purple mb-1.5">START A PROJECT</p>
+        <h3 class="font-display text-2xl font-bold text-brand-ink mb-2">Send Project Brief</h3>
+        <p class="text-xs text-brand-muted mb-5">Share a few details and our senior partners will send a custom scope within 48 hours.</p>
+        
+        <form id="briefForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-700 mb-1">Your Name *</label>
+              <input type="text" required placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-xs focus:outline-none focus:border-brand-purple">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-700 mb-1">Work Email *</label>
+              <input type="email" required placeholder="alex@company.com" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-xs focus:outline-none focus:border-brand-purple">
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-700 mb-1">Primary Focus</label>
+            <select class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-xs bg-white focus:outline-none focus:border-brand-purple">
+              <option>Brand &amp; Identity System</option>
+              <option>Digital Experience / Web Flagship</option>
+              <option>Packaging &amp; Product Design</option>
+              <option>Full Brand + Digital Launch</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-700 mb-1">Project Goals &amp; Timeline *</label>
+            <textarea rows="3" required placeholder="Tell us about your company, objectives, and target launch window..." class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-xs focus:outline-none focus:border-brand-purple"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-lg bg-brand-purple hover:bg-brand-purpleHover text-white text-xs font-semibold shadow-purpleBtn transition-colors cursor-pointer">
+            Submit Project Brief
+          </button>
+        </form>
+      </div>
+
+      <div id="briefSuccess" class="hidden text-center py-6 space-y-3">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+          <i data-lucide="check" class="w-6 h-6"></i>
+        </div>
+        <h4 class="font-display text-2xl font-bold text-brand-ink">Brief Received</h4>
+        <p class="text-xs text-brand-muted max-w-sm mx-auto leading-relaxed">
+          Thank you for reaching out to Duno Studio. A founding partner will review your brief and respond within 48 hours.
+        </p>
+        <button onclick="closeModal('briefModal'); resetForms();" class="mt-2 px-5 py-2.5 rounded-lg bg-brand-ink text-white text-xs font-semibold">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Book Discovery Call -->
+  <div id="callModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-navy/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('callModal')" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="callFormContainer">
+        <p class="text-[10px] font-bold tracking-[0.2em] uppercase text-brand-purple mb-1.5">PARTNER SESSION</p>
+        <h3 class="font-display text-2xl font-bold text-brand-ink mb-2">Book Discovery Call</h3>
+        <p class="text-xs text-brand-muted mb-5">Select a preferred day and time slot for a 30-minute strategy session.</p>
+
+        <form id="callForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-700 mb-1">Full Name *</label>
+              <input type="text" required placeholder="Jordan Lee" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-xs focus:outline-none focus:border-brand-purple">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-700 mb-1">Email Address *</label>
+              <input type="email" required placeholder="jordan@brand.io" class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-xs focus:outline-none focus:border-brand-purple">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-700 mb-1">Preferred Day</label>
+              <select class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-xs bg-white focus:outline-none focus:border-brand-purple">
+                <option>Tomorrow</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Next Monday</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-700 mb-1">Time Window</label>
+              <select class="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-xs bg-white focus:outline-none focus:border-brand-purple">
+                <option>10:00 AM EST / 3:00 PM GMT</option>
+                <option>1:00 PM EST / 6:00 PM GMT</option>
+                <option>4:00 PM EST / 9:00 PM GMT</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-lg bg-brand-purple hover:bg-brand-purpleHover text-white text-xs font-semibold shadow-purpleBtn transition-colors cursor-pointer">
+            Confirm Discovery Call
+          </button>
+        </form>
+      </div>
+
+      <div id="callSuccess" class="hidden text-center py-6 space-y-3">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+          <i data-lucide="calendar-check" class="w-6 h-6"></i>
+        </div>
+        <h4 class="font-display text-2xl font-bold text-brand-ink">Discovery Call Scheduled</h4>
+        <p class="text-xs text-brand-muted max-w-sm mx-auto leading-relaxed">
+          We&rsquo;ve sent a calendar invitation with a Google Meet link to your inbox. We look forward to speaking with you.
+        </p>
+        <button onclick="closeModal('callModal'); resetForms();" class="mt-2 px-5 py-2.5 rounded-lg bg-brand-ink text-white text-xs font-semibold">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Case Study / Article / Service Preview Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-navy/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl relative">
+      <button onclick="closeModal('detailModal')" aria-label="Close modal" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/90 text-gray-700 hover:bg-white shadow">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="detailImageWrap" class="aspect-[16/9] bg-gray-100 overflow-hidden">
+        <img id="detailImage" src="" alt="" class="w-full h-full object-cover">
+      </div>
+      <div class="p-6 sm:p-8 space-y-3">
+        <p id="detailTag" class="text-[10px] font-bold tracking-[0.18em] uppercase text-brand-purple"></p>
+        <h3 id="detailTitle" class="font-display text-2xl font-bold text-brand-ink"></h3>
+        <p id="detailBody" class="text-xs sm:text-sm text-brand-muted leading-relaxed"></p>
+        <div id="detailMetrics" class="pt-3 flex flex-wrap gap-2"></div>
+        <div class="pt-4 flex items-center justify-between border-t border-gray-100">
+          <button onclick="closeModal('detailModal'); openModal('briefModal');" class="px-5 py-2.5 rounded-lg bg-brand-purple hover:bg-brand-purpleHover text-white text-xs font-semibold cursor-pointer">
+            Start a Similar Project
+          </button>
+          <button onclick="closeModal('detailModal')" class="text-xs font-semibold text-gray-500 hover:text-brand-ink cursor-pointer">
+            Close Preview
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERACTIVITY
+  ========================================================== -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    function closeMobileMenu() {
+      mobileDrawer.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Accordion Toggle
+    function toggleAccordion(element) {
+      const allItems = document.querySelectorAll('.accordion-item');
+      const isAlreadyActive = element.classList.contains('active');
+      allItems.forEach(item => item.classList.remove('active'));
+      if (!isAlreadyActive) {
+        element.classList.add('active');
+      }
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Close modal when clicking backdrop
+    ['briefModal', 'callModal', 'detailModal'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('click', (e) => {
+        if (e.target === el) closeModal(id);
+      });
+    });
+
+    // Form Submissions
+    document.getElementById('briefForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('briefFormContainer').classList.add('hidden');
+      document.getElementById('briefSuccess').classList.remove('hidden');
+    });
+
+    document.getElementById('callForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('callFormContainer').classList.add('hidden');
+      document.getElementById('callSuccess').classList.remove('hidden');
+    });
+
+    function resetForms() {
+      document.getElementById('briefForm').reset();
+      document.getElementById('callForm').reset();
+      document.getElementById('briefFormContainer').classList.remove('hidden');
+      document.getElementById('briefSuccess').classList.add('hidden');
+      document.getElementById('callFormContainer').classList.remove('hidden');
+      document.getElementById('callSuccess').classList.add('hidden');
+    }
+
+    // Newsletter Signup
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('newsletterEmail').value = '';
+      const fb = document.getElementById('newsletterFeedback');
+      fb.classList.remove('hidden');
+      setTimeout(() => fb.classList.add('hidden'), 5000);
+    });
+
+    // Case Studies Data
+    const projects = [
+      {
+        tag: 'B2B — SAAS & TECH',
+        title: 'B2B SaaS Launch & Brand System',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85',
+        body: 'We partnered with a high-growth enterprise SaaS team to re-architect their entire product design language and launch a high-converting marketing flagship. By unifying 120+ UI components and clarifying their revenue intelligence narrative, they tripled qualified enterprise demo requests.',
+        metrics: ['+210% Pipeline Lift', '120+ UI Components', '6-Week Delivery']
+      },
+      {
+        tag: 'AI & DIGITAL PRODUCTS',
+        title: 'AI Studio UX',
+        image: 'https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=1000&q=85',
+        body: 'Built from the ground up for next-generation AI model orchestration, AI Studio UX combines institutional clarity with kinetic 3D geometric data visualizations, comprehensive brand guidelines, and an interactive developer workspace.',
+        metrics: ['$45M Series A Launch', 'Full Brand Architecture', 'Interactive 3D UX']
+      },
+      {
+        tag: 'BRAND IDENTITY & DESIGN SYSTEM',
+        title: 'Veloce Global Brand Architecture',
+        image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1000&q=85',
+        body: 'We developed a unified global brand architecture, precision typographic grid, and comprehensive digital and print identity guidelines—equipping internal teams across 14 markets with a cohesive, scalable visual system.',
+        metrics: ['14 Global Markets', '320-Page Brand System', 'Enterprise Rebrand']
+      }
+    ];
+
+    const articles = [
+      {
+        tag: 'PACKAGING & IDENTITY • 5 MIN READ',
+        title: 'How to Build a Brand System That Scales Without Breaking',
+        image: 'https://images.unsplash.com/photo-1635405074683-96d6921a2a68?auto=format&fit=crop&w=1000&q=85',
+        body: 'As companies expand into new product categories, disjointed sub-brands often confuse buyers and fragment marketing spend. Learn how modular packaging grids, typography rules, and endorsed brand systems preserve equity while unlocking rapid expansion.',
+        metrics: ['Brand Systems', 'Packaging Architecture', 'Executive Guide']
+      },
+      {
+        tag: 'DIGITAL & PRODUCT • 6 MIN READ',
+        title: 'The Future of B2B Websites: Why Clarity Outperforms Complexity',
+        image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1000&q=85',
+        body: 'Visual clutter and vague jargon create immediate friction for enterprise buyers. A structured, component-driven web architecture bridges executive storytelling and product proof—cutting page launch times in half while elevating conversion.',
+        metrics: ['B2B Web Strategy', 'Conversion Rate', 'UI/UX Systems']
+      },
+      {
+        tag: 'GROWTH & CONVERSION • 4 MIN READ',
+        title: 'Why Brand Systems Outperform Isolated Campaigns',
+        image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85',
+        body: 'One-off campaigns generate temporary spikes, whereas cohesive brand systems compound recognition across every touchpoint. Discover how unified visual language and architectural consistency lower customer acquisition costs over time.',
+        metrics: ['Compound Equity', 'Growth Strategy', 'Brand Architecture']
+      }
+    ];
+
+    function openProjectModal(index) {
+      const item = projects[index];
+      document.getElementById('detailImageWrap').classList.remove('hidden');
+      document.getElementById('detailImage').src = item.image;
+      document.getElementById('detailTag').textContent = item.tag;
+      document.getElementById('detailTitle').textContent = item.title;
+      document.getElementById('detailBody').textContent = item.body;
+      document.getElementById('detailMetrics').innerHTML = item.metrics
+        .map(m => `<span class="px-2.5 py-1 rounded-md bg-brand-lavender text-brand-purple text-[11px] font-semibold">${m}</span>`)
+        .join('');
+      openModal('detailModal');
+    }
+
+    function openArticleModal(index) {
+      const item = articles[index];
+      document.getElementById('detailImageWrap').classList.remove('hidden');
+      document.getElementById('detailImage').src = item.image;
+      document.getElementById('detailTag').textContent = item.tag;
+      document.getElementById('detailTitle').textContent = item.title;
+      document.getElementById('detailBody').textContent = item.body;
+      document.getElementById('detailMetrics').innerHTML = item.metrics
+        .map(m => `<span class="px-2.5 py-1 rounded-md bg-gray-100 text-gray-700 text-[11px] font-semibold">${m}</span>`)
+        .join('');
+      openModal('detailModal');
+    }
+
+    function openServiceDetail(title, description) {
+      document.getElementById('detailImageWrap').classList.add('hidden');
+      document.getElementById('detailTag').textContent = 'CAPABILITY OVERVIEW';
+      document.getElementById('detailTitle').textContent = title;
+      document.getElementById('detailBody').textContent = description;
+      document.getElementById('detailMetrics').innerHTML = [
+        'Senior Partner Led',
+        'Fixed Scope or Retainer',
+        'Full Design & Production Files'
+      ].map(m => `<span class="px-2.5 py-1 rounded-md bg-brand-lavender text-brand-purple text-[11px] font-semibold">${m}</span>`).join('');
+      openModal('detailModal');
+    }
+  </script>
+</body>
+</html>
